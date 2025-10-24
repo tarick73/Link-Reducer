@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    hostname: my-mongodb_container
+    container_name: my-mongodb_container
+    ports:
+      - "27017:27017"
+    environment:
+      # Required to enable authentication for the root user.
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    restart: always
